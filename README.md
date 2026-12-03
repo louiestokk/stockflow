@@ -301,3 +301,19 @@ No automated test framework is configured yet. Until tests are added, validate c
 2. Running `Main`.
 3. Reviewing the console output.
 4. Testing stock additions and removals, including zero, negative, and insufficient-stock values.
+
+## Svar på examen frågorna
+1. Se ovan "Run the Application" och "Example Output"
+2. Jag hade inga direkt fel mer än att jag inte fick värdet på volume för Airfryer objectet för jag glömde lägga till this.volume = volume; i konstruktion och hur jag löset det var att jag läste av vad jag fick för värde i consolen vilket inte var det värde jag passade in när jag skapade objectet så jag gick in i Airfryer filen och kunde snabbt identifier orsaken.
+3. Jag tog hjälp av sidan Stack Overflow för att lära mig hur vi skapar en array och hur vi lägger till object till arrayn. Jag är van att använda just Stack Overflow vilket jag föredrar före AI när jag skall lära mig nya saker så att jag verkligen får en ärlig chans att lära mig det och implementera det själv. 
+4. Ny sort (Airfryer): Jag lade till två rader i `Main`:
+
+   ```java
+   Product airfryer3000 = new Airfryer(3, "Airfryer 3000 ", "AIR-003",
+           new BigDecimal("60.00"), new BigDecimal("99.00"), 10, "Philips", 6.2);
+   products.add(airfryer3000);
+   ```
+
+   På första raden skapar jag ett nytt `Airfryer`-objekt och sparar det i en variabel av typen `Product`. På andra raden lägger jag till objektet i listan `products`, så att det kan hanteras tillsammans med de andra produkterna. Jag använder en lista (`List<Product>`), inte en array.
+
+   Jag behövde inte ändra något i `Product` eller i de andra produktklasserna eftersom `Airfryer` redan ärver från `Product` och har sin egen implementation av `printDetails()` och `showSoftwareName()`. Därför kan `Main` använda samma lista och samma loop för alla produkttyper. När loopen kommer till airfryern anropas dess egna metoder automatiskt, så rätt kategori och airfryer-detaljer skrivs ut. Det här fungerar tack vare arv och polymorfism.
