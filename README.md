@@ -8,11 +8,13 @@ The current version includes a product base model and three product types: lapto
 
 - Create laptop, phone, and air fryer products
 - Store ID, name, SKU, purchase price, selling price, quantity, and brand
-- Validate required text fields and non-negative prices and quantities
+- Validate positive IDs, required text fields, non-negative prices and quantities, and product-specific attributes
+- Validate values passed to product setters
 - Add stock to a product
+- Prevent stock additions from exceeding the supported maximum quantity
 - Remove stock without allowing a negative balance
 - Display product information and product-specific details
-- Count the number of created product instances
+- Count successfully constructed product instances
 
 ## Project Structure
 
@@ -127,9 +129,13 @@ Deliver a reliable in-memory product model that allows the application to create
 
 - A product can be created as a laptop, phone, or air fryer.
 - ID, name, SKU, purchase price, selling price, quantity, and brand are retained.
-- Name and SKU cannot be empty or blank.
+- ID must be positive.
+- Name, SKU, and brand cannot be empty or blank.
 - Purchase price and selling price cannot be negative or `null`.
 - Quantity cannot be negative.
+- Laptop screen size and phone model must be positive.
+- Air fryer volume must be positive and finite.
+- Setters reject invalid values.
 - Invalid constructor values throw `IllegalArgumentException`.
 
 **Primary implementation:** `Product`
@@ -186,6 +192,7 @@ Deliver a reliable in-memory product model that allows the application to create
 
 - `addStock(amount)` increases the product quantity.
 - An amount of zero or less throws `IllegalArgumentException`.
+- An addition that would exceed the supported maximum quantity throws `IllegalArgumentException`.
 - Existing quantity is preserved when the amount is invalid.
 
 **Primary implementation:** `Product.addStock(int)`
@@ -305,11 +312,11 @@ No automated test framework is configured yet. Until tests are added, validate c
 ## Svar på examen frågorna
 1. Se ovan "Run the Application" och "Example Output"
 2. Jag hade inga direkt fel mer än att jag inte fick värdet på volume för Airfryer objectet för jag glömde lägga till this.volume = volume; i konstruktion och hur jag löset det var att jag läste av vad jag fick för värde i consolen vilket inte var det värde jag passade in när jag skapade objectet så jag gick in i Airfryer filen och kunde snabbt identifier orsaken.
-3. Jag tog hjälp av sidan Stack Overflow för att lära mig hur vi skapar en array och hur vi lägger till object till arrayn. Jag är van att använda just Stack Overflow vilket jag föredrar före AI när jag skall lära mig nya saker så att jag verkligen får en ärlig chans att lära mig det och implementera det själv. 
+3. Jag tog hjälp av sidan Stack Overflow för att lära mig hur vi skapar en array och hur vi lägger till object till arrayn. Jag är van att använda just Stack Overflow vilket jag föredrar före AI när jag skall lära mig nya saker så att jag verkligen får en ärlig chans att lära mig det och implementera det själv. Det som jag använt AI till är att få feedback på hur jag kan  skriva bättre commit meddelanden, att ge mig feedback på min kod och sedan förklara för mig mer om hur protected används och ge mig exempel på hur vi använder den. Jag lärde mig mycket av att refaktor tidigare kod där vi ökade numProducts += 1; i Product.java i konstruktion till en metod registerProduct() som anropas i underklassernas konstruktor. Se noteringar jag lagt i filerna om just detta.  
 4. Ny sort (Airfryer): Jag lade till två rader i `Main`:
 
    ```java
-   Product airfryer3000 = new Airfryer(3, "Airfryer 3000 ", "AIR-003",
+   Product airfryer3000 = new Airfryer(3, "Airfryer 3000", "AIR-003",
            new BigDecimal("60.00"), new BigDecimal("99.00"), 10, "Philips", 6.2);
    products.add(airfryer3000);
    ```
